@@ -1,0 +1,161 @@
+/* TKO Suites location sub-pages (office detail, private offices, virtual office, meeting rooms).
+   Builds on page.css from the new Orlando location page: same header, hero, fonts, buttons and contact card.
+   Phone layout first; 768px+ gets columns; 1024px+ adds the sticky contact card on the right. */
+
+.hero.hero-sub { min-height: 400px; }
+.hero.hero-sub::after { background: linear-gradient(180deg, rgba(15,42,95,.55) 0%, rgba(15,42,95,.75) 50%, rgba(15,42,95,.92) 100%); }
+.hero.hero-sub .badge { background: rgba(255,255,255,.95); color: var(--navy); }
+.hero.hero-sub .hero-content { padding-top: 32px; }
+.crumbs { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; color: #dce6f5; margin: 0; padding: 0; list-style: none; }
+.crumbs li { display: inline-flex; align-items: center; gap: 6px; }
+.crumbs li + li::before { content: "›"; opacity: .8; }
+.crumbs a { color: #dce6f5; text-decoration: none; }
+.crumbs [aria-current] { color: #fff; font-weight: 600; }
+.hero-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 4px 0 0; padding: 0; }
+.hero-chips li { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.3); border-radius: 30px; padding: 6px 12px; font-weight: 600; font-size: 14px; color: #fff; }
+.hero-price s { opacity: .8; font-weight: 400; margin-left: 4px; }
+
+/* Offer band variant with a detail line under it */
+.offer-band .offer-inner { flex-wrap: wrap; }
+.offer-band .offer-text { min-width: 0; flex: 1 1 220px; }
+.nowrap { white-space: nowrap; }
+.offer-band .fine { display: block; font-weight: 400; font-size: 13px; opacity: .9; }
+
+/* Two-column layout: main + contact card */
+.layout { display: grid; gap: 28px; padding-top: 28px; padding-bottom: 8px; }
+.layout:has(+ .panel) { padding-bottom: 36px; }
+/* Phone: the offer band button spans the full width */
+@media (max-width: 767px) { .offer-band .claim { width: 100%; justify-content: center; } }
+#plans .toggle { margin-bottom: 32px; }
+/* Phone: long band headline fits one line; detail lines wrap evenly */
+@media (max-width: 767px) { .room .price-row { display: grid; grid-template-columns: auto auto auto 1fr; align-items: baseline; column-gap: 8px; row-gap: 4px; } .room .price-row .save { grid-column: 4; grid-row: 1; justify-self: end; align-self: center; } .room .price-row .was { grid-column: 4; grid-row: 2; justify-self: end; font-size: 13px; } .room .price-row > :nth-child(-n+3) { grid-row: 1 / span 2; align-self: center; } .offer-text strong.long { font-size: 20px; } .offer-text > span { text-wrap: balance; } }
+.main-col { display: flex; flex-direction: column; gap: 36px; min-width: 0; }
+.main-col > section h2, .sec-title { font-size: 26px; line-height: 1.3; margin-bottom: 14px; }
+.lead { font-size: 18px; color: var(--body); }
+.main-col p + p { margin-top: 12px; }
+
+/* Contact card (same parts as the Orlando manager card, plus Call / Text / WhatsApp and the tour offer) */
+.contact-card { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.contact-card .who strong { font-size: 17px; }
+.contact-card .tri { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.contact-card .tri .btn { padding: 10px 6px; font-size: 14px; gap: 6px; }
+.contact-card .hours { font-size: 13px; color: var(--muted); }
+.tour-offer { background: var(--panel); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
+.tour-offer .chip { align-self: flex-start; flex: none; font-size: 11px; color: var(--dark); }
+.tour-offer > div { display: flex; flex-direction: column; gap: 8px; }
+.tour-offer strong { display: block; font: 700 15px var(--heading); color: var(--dark); }
+.tour-offer span { font-size: 13px; color: var(--muted); }
+.price-box { border-bottom: 1px solid var(--border); padding-bottom: 14px; display: flex; flex-direction: column; gap: 6px; }
+.price-box .label { font: 700 11px var(--heading); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.price-box .fees { border: 0; padding: 0; }
+
+/* Fact table */
+.facts-table { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+.facts-table .r { display: grid; grid-template-columns: 130px 1fr; gap: 12px; padding: 12px 16px; border-top: 1px solid var(--border); font-size: 15px; }
+.facts-table .r:first-child { border-top: 0; }
+.facts-table .k { color: var(--muted); }
+.facts-table .v { color: var(--ink); font-weight: 600; }
+
+/* Check list */
+.checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 16px; color: var(--body); }
+.checks li .ck { width: 24px; height: 24px; border-radius: 50%; background: var(--panel); color: var(--blue); display: grid; place-items: center; flex: none; margin-top: 1px; }
+.amen-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.amen-chips span { background: var(--panel); color: #285994; border-radius: 30px; padding: 6px 12px; font-weight: 600; font-size: 13px; }
+.amen-chips .more-chip { background: #fff; border: 1px solid var(--border); color: var(--blue); }
+
+/* Steps */
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; counter-reset: s; }
+.steps li { border: 1px solid var(--border); border-radius: 8px; padding: 18px; display: flex; flex-direction: column; gap: 6px; }
+.steps .n { width: 32px; height: 32px; border-radius: 50%; background: var(--blue); color: #fff; display: grid; place-items: center; font: 700 15px var(--heading); margin-bottom: 4px; }
+.steps h3 { font-size: 17px; }
+.steps p { font-size: 15px; color: var(--muted); }
+
+/* Photo gallery (sub-pages) */
+.photos { display: grid; grid-template-columns: 2fr 1fr; grid-template-rows: 150px 150px; gap: 8px; }
+.photos img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.photos img:first-child { grid-row: span 2; }
+.caption { font-size: 13px; color: var(--muted); margin-top: 8px; }
+
+/* Map placeholder (the live page embeds Google Maps here) */
+.map-ph { height: 200px; border-radius: 6px; background: #dce8f3; display: grid; place-items: center; color: var(--blue); font: 700 14px var(--heading); text-align: center; gap: 6px; }
+
+/* Billing toggle and plan cards */
+.toggle { display: inline-flex; background: #fff; border: 1px solid var(--border); border-radius: 30px; padding: 4px; margin-bottom: 18px; }
+.toggle span { padding: 8px 16px; border-radius: 30px; font: 700 14px var(--heading); color: var(--ink); display: inline-flex; gap: 8px; align-items: center; }
+.toggle .on { background: var(--blue); color: #fff; }
+.toggle .save { font: 600 12px var(--text); padding: 2px 8px; }
+.plans { display: grid; gap: 16px; }
+.plan { background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 22px; display: flex; flex-direction: column; gap: 10px; }
+.plan h3 { font-size: 20px; }
+.plan .price-row .price { font-size: 36px; }
+.plan .bill { font-size: 14px; color: var(--muted); }
+.plan .intro { font-size: 13px; color: var(--muted); }
+.plan .save-bar { background: var(--green-bg); color: var(--green); border-radius: 4px; padding: 6px 10px; font-weight: 600; font-size: 14px; }
+.plan ul { list-style: none; margin: 4px 0 6px; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.plan li { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; color: var(--ink); }
+.plan li svg { color: var(--blue); margin-top: 3px; }
+.plan .btn { margin-top: auto; }
+
+/* Meeting room cards */
+.rooms { display: grid; gap: 16px; }
+.room { background: #fff; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; display: flex; flex-direction: column; }
+.room img { width: 100%; height: 190px; object-fit: cover; }
+.room-body { padding: 18px; display: flex; flex-direction: column; gap: 12px; }
+.room h3 { font-size: 19px; }
+.room .feat { font-size: 14px; color: var(--muted); }
+.room-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.room-stats div { background: var(--panel); border-radius: 6px; padding: 8px 10px; }
+.room-stats strong { display: block; font: 700 15px var(--heading); color: var(--ink); }
+.room-stats span { font-size: 12px; color: var(--muted); }
+.room .full-day { font-size: 14px; color: var(--muted); padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+
+/* Use chips, nearby locations */
+.uses { display: flex; flex-wrap: wrap; gap: 8px; }
+.uses span { background: var(--panel); color: #285994; border-radius: 30px; padding: 7px 12px; font-weight: 600; font-size: 14px; }
+.nearby { display: grid; gap: 12px; }
+.near { border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; gap: 12px; text-decoration: none; }
+.near strong { display: block; font: 700 16px var(--heading); color: var(--ink); }
+.near span { font-size: 14px; color: var(--muted); }
+.near em { font-style: normal; font: 700 14px var(--heading); color: var(--blue); flex: none; }
+
+/* Callout (add a virtual receptionist, other offices) */
+.callout { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 20px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.callout h3 { font-size: 19px; }
+.more-text { color: var(--blue); font: 700 15px var(--heading); text-decoration: none; display: inline-block; margin-top: 8px; }
+.form .consent span { display: block; }
+.fine-print { font-size: 13px; color: var(--muted); margin-top: 12px; }
+
+@media (min-width: 768px) {
+  .offer-text strong { white-space: nowrap; }
+  .hero.hero-sub { min-height: 460px; }
+  .hero.hero-sub h1 { font-size: 42px; }
+  .layout { padding-top: 48px; }
+  .steps { grid-template-columns: repeat(2, 1fr); }
+  .steps.four { grid-template-columns: repeat(4, 1fr); }
+  .steps.three { grid-template-columns: repeat(3, 1fr); }
+  .plans { grid-template-columns: repeat(3, 1fr); }
+  .offices { grid-template-columns: repeat(3, 1fr); }
+  .rooms { grid-template-columns: repeat(2, 1fr); }
+  .rooms img { height: 230px; }
+  .checks.two-col { grid-template-columns: 1fr 1fr; column-gap: 28px; }
+  .nearby { grid-template-columns: repeat(2, 1fr); }
+  .photos { grid-template-rows: 200px 200px; }
+  .map-ph { height: 260px; }
+  .main-col > section h2, .sec-title { font-size: 30px; }
+}
+@media (min-width: 1024px) {
+  .layout { grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+  .side { position: sticky; top: 96px; }
+  .layout.full { grid-template-columns: 1fr; }
+  /* Yellow offer band: icon, headline, detail and button share one vertical center, with more room above and below */
+  .offer-band .offer-inner { gap: 24px; padding-top: 24px; padding-bottom: 24px; }
+  .offer-band .offer-text { align-items: center; gap: 16px; }
+  /* Virtual office: more white space before the light blue plans band; plans heading and toggle centered */
+  .layout:has(+ .panel) { padding-bottom: 64px; }
+  #plans > .wrap > h2 { text-align: center; }
+  #plans .toggle { display: flex; width: max-content; margin-left: auto; margin-right: auto; }
+  /* Meeting room price line: wider spacing, badge sits on the same line as the price text */
+  .room .price-row { gap: 12px; }
+  .room .price-row .save { position: relative; top: 4px; }
+}
